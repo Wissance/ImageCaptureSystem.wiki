@@ -20,85 +20,60 @@
 
 Далее, открываем оба скрипта, находим кусок кода который доставляет нам неприятности:
 
-`set XVREDIST=%RDI_APPROOT%\tps\%RDI_PLATFORM%\xvcredist.exe  `
-
-`if not [%XIL_PA_NO_REDIST_CHECK%] == [1] (  `
-
-  `if exist "%XVREDIST%" (  `
-
-    `"%XVREDIST%" -check  `
-
-    `if [!ERRORLEVEL!] == [1] (  `
-
-      `echo.  `
-
-      `echo ERROR: This host does not have the appropriate Microsoft Visual C++  `
-
-      `echo        redistributable packages installed.  `
-      `echo.  `
-
-      `if not [%RDI_BATCH_MODE%] == [True] (  `
-
-        `echo        Launching installer: "%XVREDIST%"  `
-
-	`"%XVREDIST%"  `
-
-        `if not [!ERRORLEVEL!] == [0] (  `
-
-	  `pause  `
-
-          `set RDI_EXIT=True  `
-
-          `goto :EOF  `
-
-        `)  `
-
-      `) else (  `
-
-        `echo        To install the required packages run:  `
-
-        `echo        "%XVREDIST%"  `
-
-        `set RDI_EXIT=True  `
-
-        `goto :EOF  `
-
-      `)  `
-
-    `)  `
-
-  `)  `
-
-`)  `
-
+    set XVREDIST=%RDI_APPROOT%\tps\%RDI_PLATFORM%\xvcredist.exe
+    if not [%XIL_PA_NO_REDIST_CHECK%] == [1] (
+      if exist "%XVREDIST%" (
+        "%XVREDIST%" -check
+        if [!ERRORLEVEL!] == [1] (
+          echo.
+          echo ERROR: This host does not have the appropriate Microsoft Visual C++
+          echo        redistributable packages installed.
+          echo.
+          if not [%RDI_BATCH_MODE%] == [True] (
+            echo        Launching installer: "%XVREDIST%"
+    	"%XVREDIST%"
+            if not [!ERRORLEVEL!] == [0] (
+          	  pause
+                  set RDI_EXIT=True
+              goto :EOF
+            )
+          ) else (
+            echo        To install the required packages run:
+            echo        "%XVREDIST%"
+            set RDI_EXIT=True
+            goto :EOF
+          )
+        )
+      )
+    )
 
 и комментируем его таким вот образом:
 
-rem #set XVREDIST=%RDI_APPROOT%\tps\%RDI_PLATFORM%\xvcredist.exe
-rem #if not [%XIL_PA_NO_REDIST_CHECK%] == [1] (
-rem #  if exist "%XVREDIST%" (
-rem #    "%XVREDIST%" -check
-rem #    if [!ERRORLEVEL!] == [1] (
-rem #      echo.
-rem #      echo ERROR: This host does not have the appropriate Microsoft Visual C++
-rem #      echo        redistributable packages installed.
-rem #      echo.
-rem #      if not [%RDI_BATCH_MODE%] == [True] (
-rem #        echo        Launching installer: "%XVREDIST%"
-rem #	"%XVREDIST%"
-rem #        if not [!ERRORLEVEL!] == [0] (
-rem #	  pause
-rem #          set RDI_EXIT=True
-rem #          goto :EOF
-rem #        )
-rem #      ) else (
-rem #        echo        To install the required packages run:
-rem #        echo        "%XVREDIST%"
-rem #        set RDI_EXIT=True
-rem #        goto :EOF
-rem #      )
-rem #    )
-rem #  )
-rem #)
+    rem #set XVREDIST=%RDI_APPROOT%\tps\%RDI_PLATFORM%\xvcredist.exe
+    rem #if not [%XIL_PA_NO_REDIST_CHECK%] == [1] (
+    rem #  if exist "%XVREDIST%" (
+    rem #    "%XVREDIST%" -check
+    rem #    if [!ERRORLEVEL!] == [1] (
+    rem #      echo.
+    rem #      echo ERROR: This host does not have the appropriate Microsoft Visual C++
+    rem #      echo        redistributable packages installed.
+    rem #      echo.
+    rem #      if not [%RDI_BATCH_MODE%] == [True] (
+    rem #        echo        Launching installer: "%XVREDIST%"
+    rem #	"%XVREDIST%"
+    rem #        if not [!ERRORLEVEL!] == [0] (
+    rem #	  pause
+    rem #          set RDI_EXIT=True
+    rem #          goto :EOF
+    rem #        )
+    rem #      ) else (
+    rem #        echo        To install the required packages run:
+    rem #        echo        "%XVREDIST%"
+    rem #        set RDI_EXIT=True
+    rem #        goto :EOF
+    rem #      )
+    rem #    )
+    rem #  )
+    rem #)
 
 теперь оба Vivado должны без проблем запускаться.
